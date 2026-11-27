@@ -1,13 +1,18 @@
 {
   "expo": {
-    "name": "Dev_Mobile",
-    "slug": "Dev_Mobile",
+    "name": "GestionScolaire",
+    "slug": "gestion-scolaire",
+    "description": "Application mobile de gestion scolaire pour les étudiants, les cours et les notes.",
     "version": "1.0.0",
+    "scheme": "gestion-scolaire",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
-    "userInterfaceStyle": "light",
+    "userInterfaceStyle": "automatic",
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": true,
+      "infoPlist": {
+        "NSLocalNetworkUsageDescription": "L’application se connecte au serveur de gestion scolaire sur votre réseau local pendant le développement."
+      }
     },
     "android": {
       "adaptiveIcon": {
@@ -19,6 +24,30 @@
     },
     "web": {
       "favicon": "./assets/favicon.png"
+    },
+    "plugins": [
+      "expo-status-bar",
+      [
+        "expo-router",
+        {
+          "root": "src/app"
+        }
+      ],
+      [
+        "expo-localization",
+        {
+          "supportsRTL": true,
+          "supportedLocales": [
+            "fr",
+            "ar",
+            "en"
+          ]
+        }
+      ],
+      "expo-secure-store"
+    ],
+    "experiments": {
+      "typedRoutes": true
     }
   }
 }
